@@ -164,3 +164,39 @@ img:hover {
 
 </body>
 </html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projects.html</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav>
+    <ul class="navbar">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Data App</a></li>
+      <li class="right-link"><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <center>
+    <h1>Mishka Project</h1>
+    <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/d01df6ac-5242-4014-9c57-4fb584754dc3/embed"></iframe>
+  </center>
+
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mishka's Data App</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>

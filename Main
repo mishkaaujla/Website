@@ -1,0 +1,166 @@
+@charset "utf-8";
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #EFBC9B 0%, #f9d5e8 50%, #A8B4A5 100%);
+  min-height: 100vh;
+  font-family: "Quicksand", sans-serif;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  padding-top: 25px;
+}
+
+/* Curved pill bar stretched wide enough so About sits cleanly on the right */
+.navbar {
+  background-color: #725D68;
+  display: flex;
+  align-items: center;
+  width: 85%;
+  max-width: 900px;
+  padding: 6px 12px;
+  margin: 0;
+  list-style-type: none;
+  border-radius: 50px;
+  box-shadow: 0 6px 18px rgba(114, 93, 104, 0.25);
+  gap: 8px;
+}
+
+/* Pushes the About button to the right side of the curved bar */
+.navbar .right-link {
+  margin-left: auto;
+}
+
+.navbar a {
+  color: #EFBC9B;
+  text-decoration: none;
+  padding: 12px 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: block;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Highlights the active page (Home) just like your teacher's bar */
+.navbar a.active {
+  background-color: #9D6A89;
+  color: #EFBC9B;
+}
+
+.navbar a:hover {
+  background-color: #EE92C2;
+  color: #725D68;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-family: "Quicksand", "Papyrus", cursive, sans-serif;
+  font-size: 3.2rem;
+  margin-bottom: 35px;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 10px;
+  animation: colorShift 6s infinite alternate ease-in-out;
+}
+
+@keyframes colorShift {
+  0% {
+    color: #725D68;
+    text-decoration-color: #EE92C2;
+  }
+  33% {
+    color: #9D6A89;
+    text-decoration-color: #A8B4A5;
+  }
+  66% {
+    color: #EE92C2;
+    text-decoration-color: #725D68;
+  }
+  100% {
+    color: #5a6956;
+    text-decoration-color: #9D6A89;
+  }
+}
+
+img {
+  width: 380px;
+  max-width: 85vw;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: 15px dotted #EE92C2;
+  border-radius: 50%;
+  padding: 15px;
+  box-shadow: 0 10px 25px rgba(114, 93, 104, 0.2);
+  transition: all 0.4s ease;
+}
+
+img:hover {
+  border: 22px dotted #A8B4A5;
+  width: 440px;
+  transform: rotate(3deg);
+  background-color: rgba(239, 188, 155, 0.4);
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mishka's Website</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav>
+    <ul class="navbar">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="projects.html">Data App</a></li>
+      <li class="right-link"><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>✨ Mishka's Website ✨</h1>
+    <img src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png" alt="Pink Lily Flower">
+  </div>
+
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projects.html</title>
+  <link href="style.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav>
+    <ul class="navbar">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Data App</a></li>
+      <li class="right-link"><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <center>
+    <h1>Mishka Project</h1>
+    <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/d01df6ac-5242-4014-9c57-4fb584754dc3/embed"></iframe>
+  </center>
+
+</body>
+</html>

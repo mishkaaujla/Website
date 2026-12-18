@@ -3,9 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>projects.html</title>
-  <link href="style.css" rel="stylesheet" type="text/css">
+  <title>Mishka Project - Data App</title>
+  <!-- Quicksand Font -->
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset and base styles using the exact 3-color palette */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FFF0F5; /* Solid background: soft light pink */
+      color: #5A2A3B;            /* Solid text: deep plum */
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Simple, clean navigation bar matching the Home and Weather App pages */
+    nav {
+      width: 100%;
+      padding: 1.5rem 2rem;
+    }
+
+    .navbar {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .navbar li a {
+      text-decoration: none;
+      color: #5A2A3B;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar li a:hover {
+      opacity: 0.7;
+    }
+
+    /* Active indicator using the static rose pink wavy underline */
+    .navbar li a.active {
+      font-weight: 700;
+      text-decoration: underline wavy #D87A9A;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      border-bottom: none;
+    }
+
+    /* Pushes the 'About' link to the right */
+    .right-link {
+      margin-left: auto;
+    }
+
+    /* Main Data App section centered cleanly */
+    .project-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      gap: 2.25rem;
+    }
+
+    .project-section h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #5A2A3B;
+      letter-spacing: -0.02em;
+      /* Static wavy underline in rose pink */
+      text-decoration: underline wavy #D87A9A;
+      text-underline-offset: 12px;
+      text-decoration-thickness: 3px;
+    }
+
+    /* Clean, responsive container for the Code.org App Lab embed */
+    .project-iframe-wrapper {
+      width: 100%;
+      max-width: 392px;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 20px;
+      border: 3px solid #D87A9A;
+      background-color: #FFF0F5;
+      box-shadow: 0 8px 20px rgba(90, 42, 59, 0.08);
+    }
+
+    .project-iframe-wrapper iframe {
+      border: 0px;
+      width: 100%;
+      max-width: 392px;
+      height: 620px;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 600px) {
+      nav {
+        padding: 1.25rem 1.25rem;
+      }
+
+      .navbar {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .project-section {
+        padding: 1.5rem 1rem 3rem;
+        gap: 1.75rem;
+      }
+
+      .project-section h1 {
+        text-underline-offset: 10px;
+        text-decoration-thickness: 2.5px;
+      }
+
+      .project-iframe-wrapper {
+        padding: 8px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -14,14 +146,17 @@
     <ul class="navbar">
       <li><a href="index.html">Home</a></li>
       <li><a href="projects.html" class="active">Data App</a></li>
+      <li><a href="weather.html">Weather App</a></li>
       <li class="right-link"><a href="#about">About</a></li>
     </ul>
   </nav>
 
-  <center>
+  <main class="project-section">
     <h1>Mishka Project</h1>
-    <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/d01df6ac-5242-4014-9c57-4fb584754dc3/embed"></iframe>
-  </center>
+    <div class="project-iframe-wrapper">
+      <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/d01df6ac-5242-4014-9c57-4fb584754dc3/embed"></iframe>
+    </div>
+  </main>
 
 </body>
 </html>

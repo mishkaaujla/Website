@@ -4,24 +4,228 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mishka's Website</title>
-  <link href="style.css" rel="stylesheet" type="text/css">
+  <!-- Quicksand Font -->
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset and base styles using our simple 3-color palette */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FFF0F5; /* One solid background color: soft light pink */
+      color: #5A2A3B;            /* One solid text color: deep plum/maroon */
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Simple, clean navigation bar */
+    nav {
+      width: 100%;
+      padding: 1.5rem 2rem;
+    }
+
+    .navbar {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .navbar li a {
+      text-decoration: none;
+      color: #5A2A3B;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar li a:hover {
+      opacity: 0.7;
+    }
+
+    /* Subtle active indicator using the single rose pink accent color */
+    .navbar li a.active {
+      font-weight: 700;
+      border-bottom: 2px solid #D87A9A;
+    }
+
+    /* Pushes the 'About' link to the right */
+    .right-link {
+      margin-left: auto;
+    }
+
+    /* Hero section centered cleanly */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      gap: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #5A2A3B;
+      letter-spacing: -0.02em;
+      /* Static wavy underline in one solid rose pink color */
+      text-decoration: underline wavy #D87A9A;
+      text-underline-offset: 14px;
+      text-decoration-thickness: 3px;
+    }
+
+    .hero img {
+      max-width: 100%;
+      width: 320px;
+      height: auto;
+      display: block;
+    }
+
+    /* Weather App section matching the same clean aesthetic */
+    .weather-section {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      gap: 2rem;
+    }
+
+    .weather-section h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #5A2A3B;
+      letter-spacing: -0.02em;
+      /* Static wavy underline in one solid rose pink color */
+      text-decoration: underline wavy #D87A9A;
+      text-underline-offset: 14px;
+      text-decoration-thickness: 3px;
+    }
+
+    .weather-iframe-wrapper {
+      width: 100%;
+      max-width: 392px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .weather-iframe-wrapper iframe {
+      border: 0px;
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    /* Helper class to toggle active view */
+    .view-active {
+      display: flex;
+    }
+
+    .view-hidden {
+      display: none;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 600px) {
+      nav {
+        padding: 1.25rem 1.25rem;
+      }
+
+      .navbar {
+        gap: 1.25rem;
+      }
+
+      .hero h1,
+      .weather-section h1 {
+        text-underline-offset: 10px;
+        text-decoration-thickness: 2.5px;
+      }
+
+      .hero img {
+        width: 240px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
   <nav>
     <ul class="navbar">
-      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="index.html" id="nav-home" class="active">Home</a></li>
       <li><a href="projects.html">Data App</a></li>
+      <li><a href="weather.html" id="nav-weather">Weather App</a></li>
       <li class="right-link"><a href="#about">About</a></li>
     </ul>
   </nav>
 
-  <div class="hero">
+  <!-- Home View -->
+  <div class="hero view-active" id="home-view">
     <h1> Mishka's Website </h1>
-    <img src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png" alt="Pink Lily Flower">
+    <img src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png" alt="Pink Lily Flower" onerror="this.onerror=null; this.src='https://placehold.co/320x320/FFF0F5/D87A9A?text=Pink+Lily';">
   </div>
+
+  <!-- Weather App View -->
+  <div class="weather-section view-hidden" id="weather-view">
+    <h1>Weather App</h1>
+    <div class="weather-iframe-wrapper">
+      <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Toggle between Home and Weather App views while keeping href attributes intact
+    const navHome = document.getElementById('nav-home');
+    const navWeather = document.getElementById('nav-weather');
+    const homeView = document.getElementById('home-view');
+    const weatherView = document.getElementById('weather-view');
+
+    function showView(viewName) {
+      if (viewName === 'weather') {
+        homeView.classList.remove('view-active');
+        homeView.classList.add('view-hidden');
+        weatherView.classList.remove('view-hidden');
+        weatherView.classList.add('view-active');
+
+        navHome.classList.remove('active');
+        navWeather.classList.add('active');
+        document.title = 'Weather App';
+      } else {
+        weatherView.classList.remove('view-active');
+        weatherView.classList.add('view-hidden');
+        homeView.classList.remove('view-hidden');
+        homeView.classList.add('view-active');
+
+        navWeather.classList.remove('active');
+        navHome.classList.add('active');
+        document.title = "Mishka's Website";
+      }
+    }
+
+    navHome.addEventListener('click', function (e) {
+      e.preventDefault();
+      showView('home');
+    });
+
+    navWeather.addEventListener('click', function (e) {
+      e.preventDefault();
+      showView('weather');
+    });
+  </script>
 
 </body>
 </html>

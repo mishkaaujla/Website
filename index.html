@@ -56,7 +56,10 @@
     /* Subtle active indicator using the single rose pink accent color */
     .navbar li a.active {
       font-weight: 700;
-      border-bottom: 2px solid #D87A9A;
+      text-decoration: underline wavy #D87A9A;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      border-bottom: none;
     }
 
     /* Pushes the 'About' link to the right */
@@ -83,15 +86,27 @@
       letter-spacing: -0.02em;
       /* Static wavy underline in one solid rose pink color */
       text-decoration: underline wavy #D87A9A;
-      text-underline-offset: 14px;
+      text-underline-offset: 10px;
       text-decoration-thickness: 3px;
     }
 
     .hero img {
-      max-width: 100%;
-      width: 320px;
+      width: 340px;
+      max-width: 85vw;
       height: auto;
       display: block;
+      background-color: rgba(255, 255, 255, 0.45);
+      border: 15px dotted #D87A9A;
+      border-radius: 50%;
+      padding: 15px;
+      transition: all 0.4s ease;
+    }
+
+    .hero img:hover {
+      border: 22px dotted #5A2A3B;
+      width: 400px;
+      transform: rotate(3deg);
+      background-color: rgba(216, 122, 154, 0.2);
     }
 
     /* Weather App section matching the same clean aesthetic */
@@ -157,6 +172,10 @@
 
       .hero img {
         width: 240px;
+      }
+
+      .hero img:hover {
+        width: 280px;
       }
     }
   </style>

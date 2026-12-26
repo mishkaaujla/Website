@@ -2,141 +2,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mishka's Website</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mishka's Website</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-body {
-  background-color: #FFF0F5;
-  color: #5A2A3B;
-  font-family: 'Quicksand', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-nav {
-  width: 100%;
-  padding: 1.5rem 2rem;
-}
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #FFF0F5;
+      color: #5A2A3B;
+    }
 
-.navbar {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 22px;
+    }
 
-.navbar li a {
-  text-decoration: none;
-  color: #5A2A3B;
-  font-weight: 600;
-  font-size: 1.05rem;
-  padding-bottom: 4px;
-  transition: opacity 0.2s ease;
-}
+    nav a {
+      color: #5A2A3B;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
 
-.navbar li a:hover {
-  opacity: 0.7;
-}
+    nav a:hover {
+      color: #D87A9A;
+    }
 
-.navbar li a.active {
-  font-weight: 700;
-  text-decoration: underline wavy #D87A9A;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
 
-.right-link {
-  margin-left: auto;
-}
+    h1 {
+      font-size: 38px;
+      margin-bottom: 30px;
+      color: #5A2A3B;
+    }
 
-.hero {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2rem 1.5rem 4rem;
-  gap: 2rem;
-}
+    .hero img {
+      width: 340px;
+      max-width: 85vw;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+    }
 
-.hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  text-decoration: underline wavy #D87A9A;
-  text-underline-offset: 10px;
-  text-decoration-thickness: 3px;
-}
+    @media (max-width: 600px) {
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
 
-.hero img {
-  width: 340px;
-  max-width: 85vw;
-  height: auto;
-  display: block;
-  background-color: rgba(255,255,255,0.45);
-  border: 15px dotted #D87A9A;
-  border-radius: 50%;
-  padding: 15px;
-  transition: all 0.4s ease;
-}
+      h1 {
+        font-size: 30px;
+      }
 
-.hero img:hover {
-  border: 22px dotted #5A2A3B;
-  width: 400px;
-  transform: rotate(3deg);
-}
-
-@media (max-width: 600px) {
-  nav {
-    padding: 1.25rem;
-  }
-
-  .navbar {
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .hero img {
-    width: 240px;
-  }
-
-  .hero img:hover {
-    width: 280px;
-  }
-}
-</style>
+      .container {
+        margin: 35px auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <ul class="navbar">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="projects.html">Data App</a></li>
-    <li><a href="weather.html">Weather App</a></li>
-    <li class="right-link"><a href="#about">About</a></li>
-  </ul>
-</nav>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Data App</a>
+    <a href="weather.html">Weather App</a>
+  </nav>
 
-<main class="hero">
-  <h1>Mishka's Website</h1>
+  <main class="container">
+    <h1>Mishka's Website</h1>
 
-  <img
-    src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
-    alt="Pink Lily Flower">
-</main>
+    <div class="hero">
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
+        alt="Pink Lily Flower">
+    </div>
+  </main>
 
 </body>
 </html>

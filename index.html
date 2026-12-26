@@ -21,7 +21,6 @@
       color: #5A2A3B;
     }
 
-    /* Simple navigation */
     nav {
       display: flex;
       justify-content: center;
@@ -41,7 +40,6 @@
       color: #D87A9A;
     }
 
-    /* Main content */
     .container {
       max-width: 1000px;
       margin: 60px auto;
@@ -51,48 +49,64 @@
 
     h1 {
       font-size: 38px;
-      margin-bottom: 55px;
+      margin-bottom: 65px;
       color: #5A2A3B;
-      position: relative;
       display: inline-block;
+      position: relative;
     }
 
-    /* Single squiggly underline */
+    /* Full-width wavy underline */
     h1::after {
       content: "";
       position: absolute;
-      width: 100%;
-      height: 14px;
       left: 0;
-      bottom: -22px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M2 10 Q12 0 22 10 T42 10 T62 10 T82 10 T102 10 T122 10 T142 10 T162 10 T182 10 T198 10' fill='none' stroke='%23D87A9A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      bottom: -17px;
+      width: 100%;
+      height: 12px;
+
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q10 0 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 T320 8 T340 8 T360 8 T380 8 T400 8' fill='none' stroke='%23D87A9A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+
       background-size: 100% 100%;
       background-repeat: no-repeat;
     }
 
-    /* Lily and surrounding dots */
+    /* Flower and dots move together */
     .hero {
-      position: relative;
-      width: 410px;
-      max-width: 90vw;
+      width: 440px;
+      height: 440px;
+      max-width: 95vw;
+      max-height: 95vw;
       margin: 0 auto;
+      position: relative;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease;
+    }
+
+    .hero:hover {
+      transform: scale(1.1);
     }
 
     .hero img {
       width: 340px;
-      max-width: 80vw;
+      max-width: 78%;
       height: auto;
       display: block;
       position: relative;
       z-index: 2;
-      transition: transform 0.4s ease;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
     }
 
-    .hero:hover img {
-      transform: scale(1.12);
+    /* Uniform circular arrangement */
+    .dots {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
 
     .dot {
@@ -101,85 +115,56 @@
       height: 9px;
       border-radius: 50%;
       background: #EE92C2;
-      z-index: 1;
+      top: 50%;
+      left: 50%;
     }
 
     .dot:nth-child(1) {
-      top: 5%;
-      left: 30%;
+      transform: translate(-50%, -50%) rotate(0deg) translateY(-205px);
     }
 
     .dot:nth-child(2) {
-      top: 12%;
-      left: 12%;
-      width: 7px;
-      height: 7px;
-      background: #D87A9A;
+      transform: translate(-50%, -50%) rotate(30deg) translateY(-205px);
     }
 
     .dot:nth-child(3) {
-      top: 30%;
-      left: 3%;
+      transform: translate(-50%, -50%) rotate(60deg) translateY(-205px);
     }
 
     .dot:nth-child(4) {
-      top: 55%;
-      left: 1%;
-      width: 8px;
-      height: 8px;
-      background: #F4C2D7;
+      transform: translate(-50%, -50%) rotate(90deg) translateY(-205px);
     }
 
     .dot:nth-child(5) {
-      bottom: 15%;
-      left: 13%;
+      transform: translate(-50%, -50%) rotate(120deg) translateY(-205px);
     }
 
     .dot:nth-child(6) {
-      bottom: 3%;
-      left: 35%;
-      width: 7px;
-      height: 7px;
-      background: #D87A9A;
+      transform: translate(-50%, -50%) rotate(150deg) translateY(-205px);
     }
 
     .dot:nth-child(7) {
-      bottom: 5%;
-      right: 30%;
+      transform: translate(-50%, -50%) rotate(180deg) translateY(-205px);
     }
 
     .dot:nth-child(8) {
-      bottom: 20%;
-      right: 10%;
-      width: 7px;
-      height: 7px;
-      background: #D87A9A;
+      transform: translate(-50%, -50%) rotate(210deg) translateY(-205px);
     }
 
     .dot:nth-child(9) {
-      top: 50%;
-      right: 2%;
+      transform: translate(-50%, -50%) rotate(240deg) translateY(-205px);
     }
 
     .dot:nth-child(10) {
-      top: 25%;
-      right: 7%;
-      width: 8px;
-      height: 8px;
-      background: #F4C2D7;
+      transform: translate(-50%, -50%) rotate(270deg) translateY(-205px);
     }
 
     .dot:nth-child(11) {
-      top: 10%;
-      right: 25%;
+      transform: translate(-50%, -50%) rotate(300deg) translateY(-205px);
     }
 
     .dot:nth-child(12) {
-      top: 70%;
-      left: 22%;
-      width: 6px;
-      height: 6px;
-      background: #D87A9A;
+      transform: translate(-50%, -50%) rotate(330deg) translateY(-205px);
     }
 
     @media (max-width: 600px) {
@@ -199,6 +184,23 @@
       .container {
         margin: 35px auto;
       }
+
+      .dot:nth-child(n) {
+        --unused: 0;
+      }
+
+      .dot:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-44vw); }
+      .dot:nth-child(2) { transform: translate(-50%, -50%) rotate(30deg) translateY(-44vw); }
+      .dot:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg) translateY(-44vw); }
+      .dot:nth-child(4) { transform: translate(-50%, -50%) rotate(90deg) translateY(-44vw); }
+      .dot:nth-child(5) { transform: translate(-50%, -50%) rotate(120deg) translateY(-44vw); }
+      .dot:nth-child(6) { transform: translate(-50%, -50%) rotate(150deg) translateY(-44vw); }
+      .dot:nth-child(7) { transform: translate(-50%, -50%) rotate(180deg) translateY(-44vw); }
+      .dot:nth-child(8) { transform: translate(-50%, -50%) rotate(210deg) translateY(-44vw); }
+      .dot:nth-child(9) { transform: translate(-50%, -50%) rotate(240deg) translateY(-44vw); }
+      .dot:nth-child(10) { transform: translate(-50%, -50%) rotate(270deg) translateY(-44vw); }
+      .dot:nth-child(11) { transform: translate(-50%, -50%) rotate(300deg) translateY(-44vw); }
+      .dot:nth-child(12) { transform: translate(-50%, -50%) rotate(330deg) translateY(-44vw); }
     }
   </style>
 </head>
@@ -215,18 +217,20 @@
     <h1>Mishka's Website</h1>
 
     <div class="hero">
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
 
       <img
         src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"

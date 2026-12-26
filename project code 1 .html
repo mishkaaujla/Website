@@ -1,14 +1,14 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weather App</title>
-  <!-- Quicksand Font -->
+
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Reset and base styles using the exact 3-color palette */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,15 +16,14 @@
     }
 
     body {
-      background-color: #FFF0F5; /* Solid background: soft light pink */
-      color: #5A2A3B;            /* Solid text: deep plum */
+      background-color: #FFF0F5;
+      color: #5A2A3B;
       font-family: 'Quicksand', sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Simple, clean navigation bar matching the Home page */
     nav {
       width: 100%;
       padding: 1.5rem 2rem;
@@ -53,21 +52,17 @@
       opacity: 0.7;
     }
 
-    /* Active indicator using the static rose pink wavy underline */
     .navbar li a.active {
       font-weight: 700;
       text-decoration: underline wavy #D87A9A;
       text-underline-offset: 6px;
       text-decoration-thickness: 2px;
-      border-bottom: none;
     }
 
-    /* Pushes the 'About' link to the right */
     .right-link {
       margin-left: auto;
     }
 
-    /* Main Weather App section centered cleanly */
     .weather-section {
       flex: 1;
       display: flex;
@@ -84,13 +79,11 @@
       font-weight: 700;
       color: #5A2A3B;
       letter-spacing: -0.02em;
-      /* Static wavy underline in rose pink */
       text-decoration: underline wavy #D87A9A;
       text-underline-offset: 12px;
       text-decoration-thickness: 3px;
     }
 
-    /* Clean, responsive container for the Code.org App Lab embed */
     .weather-iframe-wrapper {
       width: 100%;
       max-width: 392px;
@@ -104,7 +97,7 @@
     }
 
     .weather-iframe-wrapper iframe {
-      border: 0px;
+      border: 0;
       width: 100%;
       max-width: 392px;
       height: 620px;
@@ -112,10 +105,9 @@
       display: block;
     }
 
-    /* Responsive adjustments for smaller screens */
     @media (max-width: 600px) {
       nav {
-        padding: 1.25rem 1.25rem;
+        padding: 1.25rem;
       }
 
       .navbar {
@@ -153,8 +145,15 @@
 
   <main class="weather-section">
     <h1>Weather App</h1>
+
     <div class="weather-iframe-wrapper">
-      <iframe width="392" height="620" style="border: 0px;" src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"></iframe>
+      <iframe
+        src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"
+        width="392"
+        height="620"
+        frameborder="0"
+        title="Weather App">
+      </iframe>
     </div>
   </main>
 

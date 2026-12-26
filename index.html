@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,59 +19,206 @@
       font-family: 'Quicksand', sans-serif;
       background: #FFF0F5;
       color: #5A2A3B;
+      overflow-x: hidden;
     }
 
+    /* Navigation */
     nav {
       display: flex;
       justify-content: center;
-      gap: 30px;
+      align-items: center;
+      gap: 12px;
       padding: 22px;
     }
 
     nav a {
-      color: #5A2A3B;
+      color: #725D68;
       text-decoration: none;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
     }
 
     nav a:hover {
-      color: #D87A9A;
+      background: #F4D3DF;
+      color: #9D6A89;
     }
 
+    nav a:first-child {
+      background: #725D68;
+      color: #FFF0F5;
+    }
+
+    /* Homepage layout */
     .container {
       max-width: 1000px;
-      margin: 60px auto;
+      margin: 55px auto;
       padding: 20px;
       text-align: center;
     }
 
     h1 {
       font-size: 38px;
-      margin-bottom: 30px;
+      margin-bottom: 55px;
       color: #5A2A3B;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Decorative squiggly lines */
+    h1::before,
+    h1::after {
+      content: "";
+      position: absolute;
+      width: 85px;
+      height: 22px;
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.85;
+    }
+
+    h1::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Cpath d='M2 15 Q15 -5 28 15 T54 15 T80 15 T98 15' fill='none' stroke='%23EE92C2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      top: -28px;
+      left: -75px;
+      transform: rotate(-15deg);
+    }
+
+    h1::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Cpath d='M2 15 Q15 -5 28 15 T54 15 T80 15 T98 15' fill='none' stroke='%23A8B4A5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      bottom: -30px;
+      right: -75px;
+      transform: rotate(10deg);
+    }
+
+    /* Lily decoration */
+    .hero {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 25px;
     }
 
     .hero img {
+      position: relative;
+      z-index: 2;
       width: 340px;
-      max-width: 85vw;
+      max-width: 75vw;
       height: auto;
       display: block;
-      margin: 0 auto;
       border: none;
       border-radius: 0;
       background: transparent;
       padding: 0;
+      box-shadow: none;
+      transition: transform 0.4s ease;
+    }
+
+    .hero:hover img {
+      transform: scale(1.12) rotate(3deg);
+    }
+
+    /* Small decorative dots around lily */
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    .dot:nth-child(1) {
+      width: 10px;
+      height: 10px;
+      background: #EE92C2;
+      top: 15%;
+      left: 5%;
+    }
+
+    .dot:nth-child(2) {
+      width: 7px;
+      height: 7px;
+      background: #D87A9A;
+      top: 30%;
+      right: 5%;
+      animation-delay: 0.5s;
+    }
+
+    .dot:nth-child(3) {
+      width: 12px;
+      height: 12px;
+      background: #F4C2D7;
+      bottom: 20%;
+      left: 10%;
+      animation-delay: 1s;
+    }
+
+    .dot:nth-child(4) {
+      width: 8px;
+      height: 8px;
+      background: #9D6A89;
+      bottom: 15%;
+      right: 10%;
+      animation-delay: 0.8s;
+    }
+
+    .dot:nth-child(5) {
+      width: 6px;
+      height: 6px;
+      background: #EE92C2;
+      top: 5%;
+      right: 30%;
+      animation-delay: 1.3s;
+    }
+
+    .dot:nth-child(6) {
+      width: 9px;
+      height: 9px;
+      background: #D87A9A;
+      bottom: 5%;
+      left: 35%;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-9px);
+      }
     }
 
     @media (max-width: 600px) {
       nav {
-        gap: 15px;
+        gap: 3px;
         flex-wrap: wrap;
+      }
+
+      nav a {
+        padding: 10px 14px;
       }
 
       h1 {
         font-size: 30px;
+      }
+
+      h1::before,
+      h1::after {
+        width: 55px;
+      }
+
+      h1::before {
+        left: -45px;
+      }
+
+      h1::after {
+        right: -45px;
       }
 
       .container {
@@ -93,6 +240,13 @@
     <h1>Mishka's Website</h1>
 
     <div class="hero">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+
       <img
         src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
         alt="Pink Lily Flower">
@@ -101,3 +255,4 @@
 
 </body>
 </html>
+```

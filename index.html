@@ -48,49 +48,50 @@
     }
 
     h1 {
-      font-size: 38px;
-      margin-bottom: 65px;
-      color: #5A2A3B;
       display: inline-block;
       position: relative;
+      font-size: 38px;
+      color: #5A2A3B;
+      margin-bottom: 65px;
     }
 
-    /* Full-width wavy underline */
+    /* Wavy line spans exactly the heading width */
     h1::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: -17px;
-      width: 100%;
+      right: 0;
+      bottom: -18px;
       height: 12px;
 
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q10 0 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 T320 8 T340 8 T360 8 T380 8 T400 8' fill='none' stroke='%23D87A9A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q12 0 25 10 T50 10 T75 10 T100 10 T125 10 T150 10 T175 10 T200 10 T225 10 T250 10 T275 10 T300 10 T325 10 T350 10 T375 10 T400 10 T425 10 T450 10 T475 10 T500 10 T525 10 T550 10 T575 10 T600 10 T625 10 T650 10 T675 10 T700 10 T725 10 T750 10 T775 10 T800 10 T825 10 T850 10 T875 10 T900 10 T925 10 T950 10 T975 10 T1000 10' fill='none' stroke='%23D87A9A' stroke-width='3'/%3E%3C/svg%3E");
 
       background-size: 100% 100%;
       background-repeat: no-repeat;
     }
 
-    /* Flower and dots move together */
+    /* The flower and dots share one hover animation */
     .hero {
-      width: 440px;
-      height: 440px;
-      max-width: 95vw;
-      max-height: 95vw;
+      width: 380px;
+      height: 380px;
+      max-width: 90vw;
+      max-height: 90vw;
       margin: 0 auto;
       position: relative;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       transition: transform 0.4s ease;
+      transform-origin: center;
     }
 
     .hero:hover {
-      transform: scale(1.1);
+      transform: scale(1.15);
     }
 
     .hero img {
       width: 340px;
-      max-width: 78%;
+      max-width: 85%;
       height: auto;
       display: block;
       position: relative;
@@ -102,79 +103,42 @@
       box-shadow: none;
     }
 
-    /* Uniform circular arrangement */
+    /* Perfect circle: 12 identical dots, 30 degrees apart */
     .dots {
       position: absolute;
       inset: 0;
-      z-index: 1;
+      pointer-events: none;
     }
 
     .dot {
       position: absolute;
       width: 9px;
       height: 9px;
+      background-color: #EE92C2;
       border-radius: 50%;
-      background: #EE92C2;
-      top: 50%;
       left: 50%;
+      top: 50%;
+      margin-left: -4.5px;
+      margin-top: -4.5px;
     }
 
-    .dot:nth-child(1) {
-      transform: translate(-50%, -50%) rotate(0deg) translateY(-205px);
-    }
-
-    .dot:nth-child(2) {
-      transform: translate(-50%, -50%) rotate(30deg) translateY(-205px);
-    }
-
-    .dot:nth-child(3) {
-      transform: translate(-50%, -50%) rotate(60deg) translateY(-205px);
-    }
-
-    .dot:nth-child(4) {
-      transform: translate(-50%, -50%) rotate(90deg) translateY(-205px);
-    }
-
-    .dot:nth-child(5) {
-      transform: translate(-50%, -50%) rotate(120deg) translateY(-205px);
-    }
-
-    .dot:nth-child(6) {
-      transform: translate(-50%, -50%) rotate(150deg) translateY(-205px);
-    }
-
-    .dot:nth-child(7) {
-      transform: translate(-50%, -50%) rotate(180deg) translateY(-205px);
-    }
-
-    .dot:nth-child(8) {
-      transform: translate(-50%, -50%) rotate(210deg) translateY(-205px);
-    }
-
-    .dot:nth-child(9) {
-      transform: translate(-50%, -50%) rotate(240deg) translateY(-205px);
-    }
-
-    .dot:nth-child(10) {
-      transform: translate(-50%, -50%) rotate(270deg) translateY(-205px);
-    }
-
-    .dot:nth-child(11) {
-      transform: translate(-50%, -50%) rotate(300deg) translateY(-205px);
-    }
-
-    .dot:nth-child(12) {
-      transform: translate(-50%, -50%) rotate(330deg) translateY(-205px);
-    }
+    .dot:nth-child(1)  { transform: rotate(0deg) translateY(-72px); }
+    .dot:nth-child(2)  { transform: rotate(30deg) translateY(-72px); }
+    .dot:nth-child(3)  { transform: rotate(60deg) translateY(-72px); }
+    .dot:nth-child(4)  { transform: rotate(90deg) translateY(-72px); }
+    .dot:nth-child(5)  { transform: rotate(120deg) translateY(-72px); }
+    .dot:nth-child(6)  { transform: rotate(150deg) translateY(-72px); }
+    .dot:nth-child(7)  { transform: rotate(180deg) translateY(-72px); }
+    .dot:nth-child(8)  { transform: rotate(210deg) translateY(-72px); }
+    .dot:nth-child(9)  { transform: rotate(240deg) translateY(-72px); }
+    .dot:nth-child(10) { transform: rotate(270deg) translateY(-72px); }
+    .dot:nth-child(11) { transform: rotate(300deg) translateY(-72px); }
+    .dot:nth-child(12) { transform: rotate(330deg) translateY(-72px); }
 
     @media (max-width: 600px) {
       nav {
         gap: 20px;
         flex-wrap: wrap;
-      }
-
-      nav a {
-        font-size: 14px;
       }
 
       h1 {
@@ -184,23 +148,6 @@
       .container {
         margin: 35px auto;
       }
-
-      .dot:nth-child(n) {
-        --unused: 0;
-      }
-
-      .dot:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-44vw); }
-      .dot:nth-child(2) { transform: translate(-50%, -50%) rotate(30deg) translateY(-44vw); }
-      .dot:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg) translateY(-44vw); }
-      .dot:nth-child(4) { transform: translate(-50%, -50%) rotate(90deg) translateY(-44vw); }
-      .dot:nth-child(5) { transform: translate(-50%, -50%) rotate(120deg) translateY(-44vw); }
-      .dot:nth-child(6) { transform: translate(-50%, -50%) rotate(150deg) translateY(-44vw); }
-      .dot:nth-child(7) { transform: translate(-50%, -50%) rotate(180deg) translateY(-44vw); }
-      .dot:nth-child(8) { transform: translate(-50%, -50%) rotate(210deg) translateY(-44vw); }
-      .dot:nth-child(9) { transform: translate(-50%, -50%) rotate(240deg) translateY(-44vw); }
-      .dot:nth-child(10) { transform: translate(-50%, -50%) rotate(270deg) translateY(-44vw); }
-      .dot:nth-child(11) { transform: translate(-50%, -50%) rotate(300deg) translateY(-44vw); }
-      .dot:nth-child(12) { transform: translate(-50%, -50%) rotate(330deg) translateY(-44vw); }
     }
   </style>
 </head>
@@ -217,6 +164,7 @@
     <h1>Mishka's Website</h1>
 
     <div class="hero">
+
       <div class="dots">
         <span class="dot"></span>
         <span class="dot"></span>
@@ -235,6 +183,7 @@
       <img
         src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
         alt="Pink Lily Flower">
+
     </div>
   </main>
 

@@ -2,190 +2,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mishka's Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mishka's Website</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: 'Quicksand', sans-serif;
-      background: #FFF0F5;
-      color: #5A2A3B;
-    }
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: #FFF0F5;
+  color: #5A2A3B;
+}
 
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 35px;
-      padding: 25px;
-    }
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 25px;
+}
 
-    nav a {
-      color: #5A2A3B;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: color 0.3s ease;
-    }
+nav a {
+  color: #5A2A3B;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
 
-    nav a:hover {
-      color: #D87A9A;
-    }
+nav a:hover {
+  color: #D87A9A;
+}
 
-    .container {
-      max-width: 1000px;
-      margin: 60px auto;
-      padding: 20px;
-      text-align: center;
-    }
+.container {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
 
-    h1 {
-      display: inline-block;
-      position: relative;
-      font-size: 38px;
-      color: #5A2A3B;
-      margin-bottom: 65px;
-    }
+h1 {
+  display: inline-block;
+  position: relative;
+  font-size: 38px;
+  color: #5A2A3B;
+  margin-bottom: 65px;
+}
 
-    /* Wavy line spans exactly the heading width */
-    h1::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -18px;
-      height: 12px;
+/* Continuous underline across the entire heading */
+h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -18px;
+  width: 100%;
+  height: 12px;
 
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q12 0 25 10 T50 10 T75 10 T100 10 T125 10 T150 10 T175 10 T200 10 T225 10 T250 10 T275 10 T300 10 T325 10 T350 10 T375 10 T400 10 T425 10 T450 10 T475 10 T500 10 T525 10 T550 10 T575 10 T600 10 T625 10 T650 10 T675 10 T700 10 T725 10 T750 10 T775 10 T800 10 T825 10 T850 10 T875 10 T900 10 T925 10 T950 10 T975 10 T1000 10' fill='none' stroke='%23D87A9A' stroke-width='3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q10 0 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 T320 8 T340 8 T360 8 T380 8 T400 8' fill='none' stroke='%23D87A9A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-    }
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
 
-    /* The flower and dots share one hover animation */
-    .hero {
-      width: 380px;
-      height: 380px;
-      max-width: 90vw;
-      max-height: 90vw;
-      margin: 0 auto;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: transform 0.4s ease;
-      transform-origin: center;
-    }
+/* Flower and decorative circle */
+.hero {
+  width: 380px;
+  height: 380px;
+  max-width: 90vw;
+  max-height: 90vw;
+  margin: 0 auto;
+  position: relative;
 
-    .hero:hover {
-      transform: scale(1.15);
-    }
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    .hero img {
-      width: 340px;
-      max-width: 85%;
-      height: auto;
-      display: block;
-      position: relative;
-      z-index: 2;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      padding: 0;
-      box-shadow: none;
-    }
+  transition: transform 0.4s ease;
+  transform-origin: center;
+}
 
-    /* Perfect circle: 12 identical dots, 30 degrees apart */
-    .dots {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
+.hero:hover {
+  transform: scale(1.15);
+}
 
-    .dot {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      background-color: #EE92C2;
-      border-radius: 50%;
-      left: 50%;
-      top: 50%;
-      margin-left: -4.5px;
-      margin-top: -4.5px;
-    }
+.hero img {
+  width: 340px;
+  max-width: 85%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
 
-    .dot:nth-child(1)  { transform: rotate(0deg) translateY(-72px); }
-    .dot:nth-child(2)  { transform: rotate(30deg) translateY(-72px); }
-    .dot:nth-child(3)  { transform: rotate(60deg) translateY(-72px); }
-    .dot:nth-child(4)  { transform: rotate(90deg) translateY(-72px); }
-    .dot:nth-child(5)  { transform: rotate(120deg) translateY(-72px); }
-    .dot:nth-child(6)  { transform: rotate(150deg) translateY(-72px); }
-    .dot:nth-child(7)  { transform: rotate(180deg) translateY(-72px); }
-    .dot:nth-child(8)  { transform: rotate(210deg) translateY(-72px); }
-    .dot:nth-child(9)  { transform: rotate(240deg) translateY(-72px); }
-    .dot:nth-child(10) { transform: rotate(270deg) translateY(-72px); }
-    .dot:nth-child(11) { transform: rotate(300deg) translateY(-72px); }
-    .dot:nth-child(12) { transform: rotate(330deg) translateY(-72px); }
+/* All 12 dots share one exact size and color */
+.dots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
 
-    @media (max-width: 600px) {
-      nav {
-        gap: 20px;
-        flex-wrap: wrap;
-      }
+.dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: #EE92C2;
+  border-radius: 50%;
 
-      h1 {
-        font-size: 30px;
-      }
+  left: 50%;
+  top: 50%;
 
-      .container {
-        margin: 35px auto;
-      }
-    }
-  </style>
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+}
+
+/* 12 dots, equally spaced around a 144px diameter circle */
+.dot:nth-child(1)  { transform: rotate(0deg) translateY(-72px); }
+.dot:nth-child(2)  { transform: rotate(30deg) translateY(-72px); }
+.dot:nth-child(3)  { transform: rotate(60deg) translateY(-72px); }
+.dot:nth-child(4)  { transform: rotate(90deg) translateY(-72px); }
+.dot:nth-child(5)  { transform: rotate(120deg) translateY(-72px); }
+.dot:nth-child(6)  { transform: rotate(150deg) translateY(-72px); }
+.dot:nth-child(7)  { transform: rotate(180deg) translateY(-72px); }
+.dot:nth-child(8)  { transform: rotate(210deg) translateY(-72px); }
+.dot:nth-child(9)  { transform: rotate(240deg) translateY(-72px); }
+.dot:nth-child(10) { transform: rotate(270deg) translateY(-72px); }
+.dot:nth-child(11) { transform: rotate(300deg) translateY(-72px); }
+.dot:nth-child(12) { transform: rotate(330deg) translateY(-72px); }
+
+@media (max-width: 600px) {
+  nav {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .container {
+    margin: 35px auto;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="projects.html">Data App</a>
-    <a href="weather.html">Weather App</a>
-  </nav>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="projects.html">Data App</a>
+  <a href="weather.html">Weather App</a>
+</nav>
 
-  <main class="container">
-    <h1>Mishka's Website</h1>
+<main class="container">
 
-    <div class="hero">
+  <h1>Mishka's Website</h1>
 
-      <div class="dots">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
+  <div class="hero">
 
-      <img
-        src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
-        alt="Pink Lily Flower">
+    <img
+      src="https://static.vecteezy.com/system/resources/previews/047/241/300/non_2x/pink-lily-flower-isolated-on-transparent-background-free-png.png"
+      alt="Pink Lily Flower"
+    >
 
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
     </div>
-  </main>
+
+  </div>
+
+</main>
 
 </body>
 </html>

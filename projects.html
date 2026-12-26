@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data App</title>
+  <title>Mishka Project - Data App</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -17,7 +17,7 @@
 
     body {
       font-family: 'Quicksand', sans-serif;
-      background-color: #FFF0F5;
+      background: #FFF0F5;
       color: #5A2A3B;
     }
 
@@ -26,7 +26,6 @@
       justify-content: center;
       gap: 30px;
       padding: 22px;
-      background-color: #FFF0F5;
     }
 
     nav a {
@@ -59,23 +58,26 @@
       color: #8A5268;
     }
 
-    .app-wrapper {
+    .project-iframe-wrapper {
       width: 100%;
       max-width: 392px;
       margin: 0 auto;
-      display: flex;
-      justify-content: center;
       padding: 0;
-      border: none;
-      background: transparent;
-      box-shadow: none;
+      border: 0 !important;
+      outline: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
     }
 
     iframe {
+      display: block;
       width: 100%;
       height: 620px;
-      border: none;
-      border-radius: 0;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
       background: transparent;
     }
 
@@ -112,14 +114,14 @@
   </nav>
 
   <div class="container">
-    <h1>Data App</h1>
-    <p class="subtitle">Explore my interactive data project!</p>
+    <h1>Mishka Project</h1>
+    <p class="subtitle">Explore my interactive data app!</p>
 
-    <div class="app-wrapper">
+    <div class="project-iframe-wrapper">
       <iframe
         src="https://studio.code.org/projects/applab/d01df6ac-5242-4014-9c57-4fb584754dc3/embed"
-        allow="fullscreen"
-        title="Data App">
+        title="Mishka Project Data App"
+        allow="fullscreen">
       </iframe>
     </div>
   </div>

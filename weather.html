@@ -17,7 +17,7 @@
 
     body {
       font-family: 'Quicksand', sans-serif;
-      background-color: #FFF0F5;
+      background: #FFF0F5;
       color: #5A2A3B;
     }
 
@@ -26,7 +26,6 @@
       justify-content: center;
       gap: 30px;
       padding: 22px;
-      background-color: #FFF0F5;
     }
 
     nav a {
@@ -63,19 +62,22 @@
       width: 100%;
       max-width: 392px;
       margin: 0 auto;
-      display: flex;
-      justify-content: center;
       padding: 0;
-      border: none;
-      background: transparent;
-      box-shadow: none;
+      border: 0 !important;
+      outline: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
     }
 
     iframe {
+      display: block;
       width: 100%;
       height: 620px;
-      border: none;
-      border-radius: 0;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
       background: transparent;
     }
 
@@ -118,8 +120,8 @@
     <div class="weather-iframe-wrapper">
       <iframe
         src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"
-        allow="fullscreen"
-        title="Weather App">
+        title="Weather App"
+        allow="fullscreen">
       </iframe>
     </div>
   </div>

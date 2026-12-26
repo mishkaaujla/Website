@@ -19,42 +19,32 @@
       font-family: 'Quicksand', sans-serif;
       background: #FFF0F5;
       color: #5A2A3B;
-      overflow-x: hidden;
     }
 
-    /* Navigation */
+    /* Simple navigation */
     nav {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 12px;
-      padding: 22px;
+      gap: 35px;
+      padding: 25px;
     }
 
     nav a {
-      color: #725D68;
+      color: #5A2A3B;
       text-decoration: none;
       font-weight: 600;
-      font-size: 14px;
-      padding: 11px 22px;
-      border-radius: 30px;
-      transition: all 0.3s ease;
+      font-size: 15px;
+      transition: color 0.3s ease;
     }
 
     nav a:hover {
-      background: #F4D3DF;
-      color: #9D6A89;
+      color: #D87A9A;
     }
 
-    nav a:first-child {
-      background: #725D68;
-      color: #FFF0F5;
-    }
-
-    /* Homepage layout */
+    /* Main content */
     .container {
       max-width: 1000px;
-      margin: 55px auto;
+      margin: 60px auto;
       padding: 20px;
       text-align: center;
     }
@@ -67,158 +57,143 @@
       display: inline-block;
     }
 
-    /* Decorative squiggly lines */
-    h1::before,
+    /* Single squiggly underline */
     h1::after {
       content: "";
       position: absolute;
-      width: 85px;
-      height: 22px;
+      width: 100%;
+      height: 14px;
+      left: 0;
+      bottom: -22px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M2 10 Q12 0 22 10 T42 10 T62 10 T82 10 T102 10 T122 10 T142 10 T162 10 T182 10 T198 10' fill='none' stroke='%23D87A9A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
       background-repeat: no-repeat;
-      background-size: contain;
-      opacity: 0.85;
     }
 
-    h1::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Cpath d='M2 15 Q15 -5 28 15 T54 15 T80 15 T98 15' fill='none' stroke='%23EE92C2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-      top: -28px;
-      left: -75px;
-      transform: rotate(-15deg);
-    }
-
-    h1::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Cpath d='M2 15 Q15 -5 28 15 T54 15 T80 15 T98 15' fill='none' stroke='%23A8B4A5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-      bottom: -30px;
-      right: -75px;
-      transform: rotate(10deg);
-    }
-
-    /* Lily decoration */
+    /* Lily and surrounding dots */
     .hero {
       position: relative;
+      width: 410px;
+      max-width: 90vw;
+      margin: 0 auto;
       display: flex;
       justify-content: center;
       align-items: center;
-      width: fit-content;
-      margin: 0 auto;
-      padding: 25px;
     }
 
     .hero img {
-      position: relative;
-      z-index: 2;
       width: 340px;
-      max-width: 75vw;
+      max-width: 80vw;
       height: auto;
       display: block;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      padding: 0;
-      box-shadow: none;
+      position: relative;
+      z-index: 2;
       transition: transform 0.4s ease;
     }
 
     .hero:hover img {
-      transform: scale(1.12) rotate(3deg);
+      transform: scale(1.12);
     }
 
-    /* Small decorative dots around lily */
     .dot {
       position: absolute;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      pointer-events: none;
+      background: #EE92C2;
       z-index: 1;
-      animation: float 3s ease-in-out infinite alternate;
     }
 
     .dot:nth-child(1) {
-      width: 10px;
-      height: 10px;
-      background: #EE92C2;
-      top: 15%;
-      left: 5%;
+      top: 5%;
+      left: 30%;
     }
 
     .dot:nth-child(2) {
+      top: 12%;
+      left: 12%;
       width: 7px;
       height: 7px;
       background: #D87A9A;
-      top: 30%;
-      right: 5%;
-      animation-delay: 0.5s;
     }
 
     .dot:nth-child(3) {
-      width: 12px;
-      height: 12px;
-      background: #F4C2D7;
-      bottom: 20%;
-      left: 10%;
-      animation-delay: 1s;
+      top: 30%;
+      left: 3%;
     }
 
     .dot:nth-child(4) {
+      top: 55%;
+      left: 1%;
       width: 8px;
       height: 8px;
-      background: #9D6A89;
-      bottom: 15%;
-      right: 10%;
-      animation-delay: 0.8s;
+      background: #F4C2D7;
     }
 
     .dot:nth-child(5) {
-      width: 6px;
-      height: 6px;
-      background: #EE92C2;
-      top: 5%;
-      right: 30%;
-      animation-delay: 1.3s;
+      bottom: 15%;
+      left: 13%;
     }
 
     .dot:nth-child(6) {
-      width: 9px;
-      height: 9px;
-      background: #D87A9A;
-      bottom: 5%;
+      bottom: 3%;
       left: 35%;
-      animation-delay: 0.3s;
+      width: 7px;
+      height: 7px;
+      background: #D87A9A;
     }
 
-    @keyframes float {
-      from {
-        transform: translateY(0);
-      }
-      to {
-        transform: translateY(-9px);
-      }
+    .dot:nth-child(7) {
+      bottom: 5%;
+      right: 30%;
+    }
+
+    .dot:nth-child(8) {
+      bottom: 20%;
+      right: 10%;
+      width: 7px;
+      height: 7px;
+      background: #D87A9A;
+    }
+
+    .dot:nth-child(9) {
+      top: 50%;
+      right: 2%;
+    }
+
+    .dot:nth-child(10) {
+      top: 25%;
+      right: 7%;
+      width: 8px;
+      height: 8px;
+      background: #F4C2D7;
+    }
+
+    .dot:nth-child(11) {
+      top: 10%;
+      right: 25%;
+    }
+
+    .dot:nth-child(12) {
+      top: 70%;
+      left: 22%;
+      width: 6px;
+      height: 6px;
+      background: #D87A9A;
     }
 
     @media (max-width: 600px) {
       nav {
-        gap: 3px;
+        gap: 20px;
         flex-wrap: wrap;
       }
 
       nav a {
-        padding: 10px 14px;
+        font-size: 14px;
       }
 
       h1 {
         font-size: 30px;
-      }
-
-      h1::before,
-      h1::after {
-        width: 55px;
-      }
-
-      h1::before {
-        left: -45px;
-      }
-
-      h1::after {
-        right: -45px;
       }
 
       .container {
@@ -240,6 +215,12 @@
     <h1>Mishka's Website</h1>
 
     <div class="hero">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
       <span class="dot"></span>
       <span class="dot"></span>
       <span class="dot"></span>

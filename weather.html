@@ -2,147 +2,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather App</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-body {
-  background-color: #FFF0F5;
-  color: #5A2A3B;
-  font-family: 'Quicksand', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-nav {
-  width: 100%;
-  padding: 1.5rem 2rem;
-}
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF0F5;
+      color: #5A2A3B;
+    }
 
-.navbar {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 22px;
+      background-color: #FFF0F5;
+    }
 
-.navbar li a {
-  text-decoration: none;
-  color: #5A2A3B;
-  font-weight: 600;
-  font-size: 1.05rem;
-  padding-bottom: 4px;
-  transition: opacity 0.2s ease;
-}
+    nav a {
+      color: #5A2A3B;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
 
-.navbar li a:hover {
-  opacity: 0.7;
-}
+    nav a:hover {
+      color: #D87A9A;
+    }
 
-.navbar li a.active {
-  font-weight: 700;
-  text-decoration: underline wavy #D87A9A;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
 
-.right-link {
-  margin-left: auto;
-}
+    h1 {
+      font-size: 38px;
+      margin-bottom: 12px;
+      color: #5A2A3B;
+    }
 
-.weather-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2rem 1.5rem 4rem;
-  gap: 2.25rem;
-}
+    .subtitle {
+      font-size: 16px;
+      margin-bottom: 35px;
+      color: #8A5268;
+    }
 
-.weather-section h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  text-decoration: underline wavy #D87A9A;
-  text-underline-offset: 12px;
-  text-decoration-thickness: 3px;
-}
+    .weather-iframe-wrapper {
+      width: 100%;
+      max-width: 392px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
 
-.weather-iframe-wrapper {
-  width: 100%;
-  max-width: 392px;
-  display: flex;
-  justify-content: center;
-  padding: 12px;
-  border-radius: 20px;
-  border: 3px solid #D87A9A;
-  background-color: #FFF0F5;
-  box-shadow: 0 8px 20px rgba(90,42,59,0.08);
-}
+    iframe {
+      width: 100%;
+      height: 620px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
 
-.weather-iframe-wrapper iframe {
-  border: 0;
-  width: 100%;
-  height: 620px;
-  border-radius: 12px;
-  display: block;
-}
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      color: #8A5268;
+    }
 
-@media (max-width: 600px) {
-  nav {
-    padding: 1.25rem;
-  }
+    @media (max-width: 600px) {
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
 
-  .navbar {
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
+      h1 {
+        font-size: 30px;
+      }
 
-  .weather-section {
-    padding: 1.5rem 1rem 3rem;
-  }
-
-  .weather-iframe-wrapper {
-    padding: 8px;
-  }
-}
-</style>
+      .container {
+        margin: 35px auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <ul class="navbar">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="projects.html">Data App</a></li>
-    <li><a href="weather.html" class="active">Weather App</a></li>
-    <li class="right-link"><a href="#about">About</a></li>
-  </ul>
-</nav>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Data App</a>
+    <a href="weather.html">Weather App</a>
+  </nav>
 
-<main class="weather-section">
-  <h1>Weather App</h1>
+  <div class="container">
+    <h1>Weather App</h1>
+    <p class="subtitle">Check out my interactive weather application!</p>
 
-  <div class="weather-iframe-wrapper">
-    <iframe
-      src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"
-      width="392"
-      height="620"
-      frameborder="0"
-      title="Weather App">
-    </iframe>
+    <div class="weather-iframe-wrapper">
+      <iframe
+        src="https://studio.code.org/projects/applab/N19zN1qE-6jO2-2Ibb-qzIN-TFFFv9zqv6OT/embed?nosource"
+        allow="fullscreen"
+        title="Weather App">
+      </iframe>
+    </div>
   </div>
-</main>
+
+  <footer>
+    Made with love ♡
+  </footer>
 
 </body>
 </html>
